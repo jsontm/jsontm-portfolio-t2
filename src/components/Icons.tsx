@@ -199,3 +199,24 @@ export function CheckCircleIcon({ className, size = 20 }: IconProps) {
     </svg>
   );
 }
+
+export function PlayIcon({ className, size = 15 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 3.25L12.5 8L5 12.75V3.25Z"
+        fill="currentColor"
+        stroke="currentColor"
+        strokeWidth="1.25"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
