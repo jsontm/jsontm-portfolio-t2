@@ -2,6 +2,7 @@ import { type NextPage } from "next";
 import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
+import { HammerBrosCard } from "~/components/HammerBrosCard";
 import { ArrowRightIcon, ArrowUpRightIcon } from "~/components/Icons";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
@@ -354,8 +355,8 @@ const Home: NextPage = () => {
               Writing &amp; Code
             </h2>
             <p className={styles.sectionSubtitle}>
-              Technical publication on Chrome for Developers and selected open
-              source repositories.
+              Technical publication on Chrome for Developers, an interactive
+              Rust/WebAssembly build, and selected open source repositories.
             </p>
           </div>
 
@@ -425,6 +426,9 @@ const Home: NextPage = () => {
                 </a>
               </div>
             </article>
+
+            {/* Interactive Rust + WebAssembly Showcase */}
+            <HammerBrosCard showcase={RESUME.interactiveShowcase} />
 
             {/* Selected Public Repositories */}
             <div className={styles.reposBlock}>

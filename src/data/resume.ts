@@ -46,6 +46,23 @@ export interface FeaturedPublication {
   readonly topics: ReadonlyArray<string>;
 }
 
+export interface InteractiveShowcaseControl {
+  readonly label: string;
+  readonly keys: string;
+}
+
+export interface InteractiveShowcase {
+  readonly id: string;
+  readonly badge: string;
+  readonly stackLabel: string;
+  readonly title: string;
+  readonly repoUrl: string;
+  readonly liveUrl: string;
+  readonly summary: string;
+  readonly topics: ReadonlyArray<string>;
+  readonly controls: ReadonlyArray<InteractiveShowcaseControl>;
+}
+
 export interface RepositoryItem {
   readonly name: string;
   readonly language: "Python" | "Rust" | "C++";
@@ -85,6 +102,7 @@ export interface ResumeData {
   readonly highlights: ReadonlyArray<CareerHighlight>;
   readonly experience: ReadonlyArray<CompanyExperience>;
   readonly featuredPublication: FeaturedPublication;
+  readonly interactiveShowcase: InteractiveShowcase;
   readonly repositories: ReadonlyArray<RepositoryItem>;
   readonly education: ReadonlyArray<EducationEntry>;
   readonly engineeringDomains: ReadonlyArray<string>;
@@ -256,6 +274,28 @@ export const RESUME: ResumeData = {
       "MPA ↔ SPA Architecture",
       "Render-Blocking Watchdogs",
       "Compositor Keyframes",
+    ],
+  },
+  interactiveShowcase: {
+    id: "hammer-bros",
+    badge: "Interactive Build",
+    stackLabel: "Rust · WebAssembly · Canvas2D",
+    title: "HammerBros",
+    repoUrl: "https://github.com/jsontm/HammerBros",
+    liveUrl: "https://jsontm.github.io/HammerBros/",
+    summary:
+      "Two-player co-op dungeon wave-survival brawler built with a pure-Rust simulation core shared between a native ggez desktop client and a wasm-bindgen + HTML5 Canvas2D web build—featuring 5 escalating waves, directional swept-arc hammer combat, buddy-revive, and a 1P + Bot Bro mode.",
+    topics: [
+      "Rust",
+      "WebAssembly",
+      "wasm-bindgen",
+      "HTML5 Canvas2D",
+      "Shared Desktop + Web Core",
+    ],
+    controls: [
+      { label: "Bro 1", keys: "WASD + Space / F" },
+      { label: "Bro 2", keys: "Arrows + Enter / RShift" },
+      { label: "Global", keys: "B Bot Bro · P Pause · R Replay" },
     ],
   },
   repositories: [
