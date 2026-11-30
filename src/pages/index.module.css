@@ -1,149 +1,1346 @@
 .main {
-  display: flex;
-  flex-direction: column;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   Executive Hero
+   ========================================================================== */
+
+.hero {
+  padding: 4.5rem 0 1rem;
+}
+
+.eyebrow {
+  margin: 0 0 1.15rem;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  background-image: linear-gradient(to bottom, #2e026d, #15162c);
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-.container {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3rem;
-  padding: 4rem 1rem;
+.eyebrowDivider {
+  color: var(--text-muted);
 }
 
-@media (min-width: 640px) {
-  .container {
-    max-width: 640px;
-  }
-}
-
-@media (min-width: 768px) {
-  .container {
-    max-width: 768px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    max-width: 1024px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .container {
-    max-width: 1280px;
-  }
-}
-
-@media (min-width: 1536px) {
-  .container {
-    max-width: 1536px;
-  }
-}
-
-.title {
-  font-size: 3rem;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.025em;
+.heroTitle {
   margin: 0;
-  color: white;
+  font-family: var(--font-serif);
+  font-size: clamp(2.85rem, 6.2vw, 4.65rem);
+  font-weight: 500;
+  line-height: 1.03;
+  letter-spacing: -0.032em;
+  color: var(--text-primary);
 }
 
-@media (min-width: 640px) {
-  .title {
-    font-size: 5rem;
-  }
+.heroHeadline {
+  margin: 1.1rem 0 0;
+  font-size: clamp(1.1rem, 2.2vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
 }
 
-.pinkSpan {
-  color: hsl(280 100% 70%);
+.heroSummary {
+  margin: 1rem 0 0;
+  max-width: 66ch;
+  font-size: 1.02rem;
+  line-height: 1.72;
+  color: var(--text-secondary);
 }
 
-.cardRow {
+.printMeta {
+  margin: 0.55rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 8.2pt;
+  color: var(--text-muted);
+}
+
+.heroActions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-size: 0.89rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.primaryAction:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.externalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  height: 42px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 500;
+  transition: color 160ms ease, border-color 160ms ease,
+    background-color 160ms ease, transform 160ms ease;
+}
+
+.secondaryAction:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background-color: var(--surface-2);
+  transform: translateY(-1px);
+}
+
+.actionIcon {
+  color: var(--text-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.secondaryAction:hover .actionIcon {
+  color: var(--accent);
+  transform: translate(1px, -1px);
+}
+
+/* ==========================================================================
+   4-Column Career Highlights Strip
+   ========================================================================== */
+
+.highlightsStrip {
+  margin-top: 3.25rem;
   display: grid;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  overflow: hidden;
 }
 
-@media (min-width: 640px) {
-  .cardRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .cardRow {
-    gap: 2rem;
-  }
-}
-
-.card {
-  max-width: 20rem;
+.highlightCell {
+  padding: 1.35rem 1.4rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 1rem;
-  border-radius: 0.75rem;
-  color: white;
-  background-color: rgb(255 255 255 / 0.1);
+  gap: 0.28rem;
+  border-right: 1px solid var(--border-subtle);
 }
 
-.card:hover {
-  background-color: rgb(255 255 255 / 0.2);
-  transition: background-color 150ms cubic-bezier(0.5, 0, 0.2, 1);
+.highlightCell:last-child {
+  border-right: none;
 }
 
-.cardTitle {
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 700;
+.highlightMetric {
+  font-family: var(--font-serif);
+  font-size: 1.42rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.highlightLabel {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.highlightDetail {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Asymmetric Swiss-Editorial 2-Column Sections
+   ========================================================================== */
+
+.section {
+  margin-top: 4.5rem;
+  padding-top: 4rem;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+
+.sectionRail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sectionNumber {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.sectionTitle {
   margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.08rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
-.cardText {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
+.sectionSubtitle {
+  margin: 0.25rem 0 0;
+  max-width: 34ch;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
 }
 
-.showcaseContainer {
+.sectionBody {
+  min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ==========================================================================
+   01 · Experience & Company Filter
+   ========================================================================== */
+
+.filterRow {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.filterButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 34px;
+  padding: 0 0.82rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  box-shadow: var(--edge-highlight);
+  color: var(--text-secondary);
+  font-size: 0.83rem;
+  font-weight: 500;
+  transition: color 150ms ease, border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.filterButton:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+
+.filterButtonActive {
+  color: var(--accent);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.filterButtonActive:hover {
+  color: var(--accent-strong);
+  border-color: var(--accent-border);
+  background: var(--accent-soft-hover);
+}
+
+.filterCount {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.filterButtonActive .filterCount {
+  color: var(--accent);
+}
+
+.filterStatus {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.experienceList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.companyCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  padding: 1.65rem 1.75rem;
+  transition: border-color 180ms ease;
+}
+
+.companyCard:hover {
+  border-color: var(--border-strong);
+}
+
+.companyHiddenOnScreen {
+  display: none;
+}
+
+.companyHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.25rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.companyName {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.companyLocation {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.companyTenure {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.tenureSep {
+  color: var(--text-muted);
+}
+
+.tenureDuration {
+  color: var(--text-muted);
+}
+
+.roleList {
+  list-style: none;
+  margin: 1.35rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+.roleListTimeline {
+  position: relative;
+  padding-left: 1.35rem;
+}
+
+.roleListTimeline::before {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 0.55rem;
+  bottom: 0.55rem;
+  width: 1px;
+  background: var(--border-rail);
+}
+
+.roleItem {
+  position: relative;
+}
+
+.roleItemTimeline {
+  padding-left: 0.15rem;
+}
+
+.timelineNode {
+  position: absolute;
+  left: -1.35rem;
+  top: 0.46rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-1);
+  border: 1.5px solid var(--border-strong);
+}
+
+.timelineNodeCurrent {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.roleTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1.25rem;
+}
+
+.roleHeading {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.roleTitle {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.roleOrg {
+  margin: 0;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.roleMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.roleSummary {
+  margin: 0.65rem 0 0;
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   02 · Writing & Code
+   ========================================================================== */
+
+.publicationCard {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  padding: 1.75rem 1.85rem;
+  transition: border-color 180ms ease;
+}
+
+.publicationCard:hover {
+  border-color: var(--border-strong);
+}
+
+.publicationMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.publicationBadge {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.publicationDate {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.publicationTitle {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.32rem, 2.3vw, 1.62rem);
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.publicationTitleLink {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  transition: color 160ms ease;
+}
+
+.publicationTitleLink:hover {
+  color: var(--accent);
+}
+
+.publicationTitleIcon {
+  flex-shrink: 0;
+  margin-top: 0.28rem;
+  color: var(--text-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.publicationTitleLink:hover .publicationTitleIcon {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.publicationSummary {
+  margin: 0.85rem 0 0;
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.topicList {
+  list-style: none;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.topicTag {
+  padding: 0.28rem 0.62rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.publicationFooter {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.inlineLinkPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: color 150ms ease;
+}
+
+.inlineLinkPrimary:hover {
+  color: var(--accent-strong);
+}
+
+.inlineLinkMuted {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  transition: color 150ms ease;
+}
+
+.inlineLinkMuted:hover {
+  color: var(--text-primary);
+}
+
+.reposBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.subSectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.subSectionTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+}
+
+.repoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.repoCard {
+  display: flex;
+  flex-direction: column;
+  padding: 1.3rem 1.35rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  transition: border-color 180ms ease, background-color 180ms ease,
+    transform 180ms ease, box-shadow 180ms ease;
+}
+
+.repoCard:hover {
+  border-color: var(--border-strong);
+  background-color: var(--surface-hover);
+  box-shadow: var(--edge-highlight), var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.repoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
 }
 
-.showcaseText {
-  color: white;
-  text-align: center;
-  font-size: 1.5rem;
-  line-height: 2rem;
+.repoLanguage {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-muted);
 }
 
-.authContainer {
+.langDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.langPython {
+  background: var(--lang-python);
+}
+
+.langRust {
+  background: var(--lang-rust);
+}
+
+.langCpp {
+  background: var(--lang-cpp);
+}
+
+.repoArrow {
+  color: var(--text-muted);
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.repoCard:hover .repoArrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.repoName {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.87rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+  transition: color 160ms ease;
+}
+
+.repoCard:hover .repoName {
+  color: var(--accent);
+}
+
+.repoDescription {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.printUrl {
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   03 · Education
+   ========================================================================== */
+
+.educationList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  overflow: hidden;
+}
+
+.educationRow {
+  padding: 1.45rem 1.7rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.educationRow:last-child {
+  border-bottom: none;
+}
+
+.educationMain {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  gap: 0.25rem;
+}
+
+.educationSchool {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.educationDegree {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.educationPeriod {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   04 · Credentials
+   ========================================================================== */
+
+.credentialsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.credentialCard {
+  padding: 1.5rem 1.6rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+}
+
+.credentialHeading {
+  margin: 0 0 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tagList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem;
+}
+
+.domainTag,
+.skillTag {
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.skillTag {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.credentialDivider {
+  margin: 1.35rem 0 1.2rem;
+  height: 1px;
+  background: var(--border-subtle);
+}
+
+.plainList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.honorRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.honorTitle {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.honorIssuer {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.ruledList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ruledListItem,
+.languageRow {
+  padding: 0.62rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ruledListItem:first-child,
+.languageRow:first-child {
+  padding-top: 0;
+}
+
+.ruledListItem:last-child,
+.languageRow:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.languageRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 1rem;
 }
 
-.loginButton {
-  border-radius: 9999px;
-  background-color: rgb(255 255 255 / 0.1);
-  padding: 0.75rem 2.5rem;
-  font-weight: 600;
-  color: white;
-  text-decoration-line: none;
-  transition: background-color 150ms cubic-bezier(0.5, 0, 0.2, 1);
+.languageName {
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
-.loginButton:hover {
-  background-color: rgb(255 255 255 / 0.2);
+.languageLevel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ==========================================================================
+   05 · Contact Closing Section
+   ========================================================================== */
+
+.contactCard {
+  padding: 1.85rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+  background-image: var(--surface-elevated);
+  box-shadow: var(--edge-highlight), var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+}
+
+.contactIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.contactHeading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.contactText {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+}
+
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.contactProfileList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.6rem;
+}
+
+.contactProfileLink {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.contactProfileLink:last-child {
+  border-bottom: none;
+}
+
+.contactProfileLink:hover {
+  color: var(--accent);
+}
+
+.contactHandle {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (min-width: 960px) {
+  .section {
+    grid-template-columns: 248px minmax(0, 1fr);
+    gap: 3.75rem;
+    align-items: start;
+  }
+
+  .sectionRail {
+    position: sticky;
+    top: calc(var(--header-height) + 2rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .highlightsStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .highlightCell:nth-child(2n) {
+    border-right: none;
+  }
+
+  .highlightCell:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero {
+    padding-top: 3rem;
+  }
+
+  .section {
+    margin-top: 3.25rem;
+    padding-top: 2.75rem;
+  }
+
+  .repoGrid,
+  .credentialsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .companyCard,
+  .publicationCard,
+  .contactCard {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .educationRow {
+    padding: 1.2rem 1.25rem;
+  }
+
+  .contactProfileLink {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .contactHandle {
+    display: none;
+  }
+}
+
+@media (max-width: 540px) {
+  .main {
+    padding: 0 1.1rem;
+  }
+
+  .highlightsStrip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .highlightCell {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .highlightCell:last-child {
+    border-bottom: none;
+  }
+}
+
+/* ==========================================================================
+   Print / PDF Stylesheet (Always Prints Full Resume)
+   ========================================================================== */
+
+@media print {
+  .main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .hero {
+    padding: 0 0 0.75rem;
+  }
+
+  .eyebrow {
+    margin-bottom: 0.3rem;
+    font-size: 7.4pt;
+  }
+
+  .heroTitle {
+    font-size: 23pt;
+    line-height: 1.04;
+  }
+
+  .heroHeadline {
+    margin-top: 0.25rem;
+    font-size: 10.6pt;
+  }
+
+  .heroSummary {
+    margin-top: 0.35rem;
+    max-width: none;
+    font-size: 8.9pt;
+    line-height: 1.4;
+  }
+
+  .section {
+    margin-top: 0.85rem;
+    padding-top: 0.7rem;
+    grid-template-columns: 106pt minmax(0, 1fr);
+    gap: 1.1rem;
+    border-top: 1px solid var(--border-strong);
+  }
+
+  .sectionRail {
+    position: static;
+  }
+
+  .sectionNumber {
+    font-size: 7.3pt;
+  }
+
+  .sectionTitle {
+    font-size: 12.2pt;
+  }
+
+  .sectionSubtitle {
+    display: none;
+  }
+
+  .sectionBody {
+    gap: 0.55rem;
+  }
+
+  /* Always reveal every company regardless of active interactive filter */
+  .companyHiddenOnScreen {
+    display: block !important;
+  }
+
+  .experienceList {
+    gap: 0.65rem;
+  }
+
+  .companyCard,
+  .publicationCard,
+  .educationList,
+  .credentialCard,
+  .repoCard {
+    background: #ffffff !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: 4px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .companyCard {
+    padding: 0.6rem 0.78rem;
+  }
+
+  .companyHeader {
+    padding-bottom: 0.4rem;
+  }
+
+  .companyName {
+    font-size: 11.2pt;
+  }
+
+  .companyLocation,
+  .companyTenure,
+  .roleMeta {
+    font-size: 7.8pt;
+  }
+
+  .roleList {
+    margin-top: 0.48rem;
+    gap: 0.55rem;
+  }
+
+  .roleTitle {
+    font-size: 9.5pt;
+  }
+
+  .roleOrg {
+    font-size: 8.3pt;
+  }
+
+  .roleSummary {
+    margin-top: 0.2rem;
+    font-size: 8.5pt;
+    line-height: 1.38;
+  }
+
+  .publicationCard {
+    padding: 0.6rem 0.75rem;
+  }
+
+  .publicationTitle {
+    margin-top: 0.28rem;
+    font-size: 10.5pt;
+  }
+
+  .publicationSummary {
+    margin-top: 0.22rem;
+    font-size: 8.4pt;
+    line-height: 1.36;
+  }
+
+  .topicList {
+    margin-top: 0.35rem;
+    gap: 0.25rem;
+  }
+
+  .topicTag {
+    padding: 0.12rem 0.36rem;
+    font-size: 7pt;
+    background: #f5f7fa !important;
+  }
+
+  .printUrl {
+    margin-top: 0.3rem;
+    font-size: 7.2pt;
+    overflow-wrap: break-word;
+  }
+
+  .reposBlock {
+    gap: 0.45rem;
+    margin-top: 0.25rem;
+  }
+
+  .subSectionTitle {
+    font-size: 8.6pt;
+  }
+
+  .repoGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .repoCard {
+    padding: 0.48rem 0.65rem;
+  }
+
+  .repoName {
+    margin-top: 0.2rem;
+    font-size: 8pt;
+  }
+
+  .repoDescription {
+    margin-top: 0.15rem;
+    font-size: 7.9pt;
+    line-height: 1.32;
+  }
+
+  .educationRow {
+    padding: 0.45rem 0.75rem;
+    break-inside: avoid;
+  }
+
+  .educationSchool {
+    font-size: 9.8pt;
+  }
+
+  .educationDegree {
+    font-size: 8.4pt;
+  }
+
+  .educationPeriod {
+    font-size: 7.7pt;
+  }
+
+  .credentialsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .credentialCard {
+    padding: 0.52rem 0.7rem;
+  }
+
+  .credentialHeading {
+    margin-bottom: 0.35rem;
+    font-size: 7.1pt;
+  }
+
+  .credentialDivider {
+    margin: 0.55rem 0 0.5rem;
+  }
+
+  .tagList {
+    gap: 0.28rem;
+  }
+
+  .domainTag,
+  .skillTag {
+    padding: 0.12rem 0.36rem;
+    font-size: 7.5pt;
+    background: #f5f7fa !important;
+  }
+
+  .honorTitle {
+    font-size: 8.5pt;
+  }
+
+  .honorIssuer {
+    font-size: 7.7pt;
+  }
+
+  .ruledListItem,
+  .languageRow {
+    padding: 0.22rem 0;
+    font-size: 8pt;
+    line-height: 1.32;
+  }
+
+  .languageLevel {
+    font-size: 7.3pt;
+  }
 }
