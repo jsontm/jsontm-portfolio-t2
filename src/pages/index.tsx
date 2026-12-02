@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { HammerBrosCard } from "~/components/HammerBrosCard";
 import { ArrowRightIcon, ArrowUpRightIcon } from "~/components/Icons";
+import { PortfolioRiskCard } from "~/components/PortfolioRiskCard";
 import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
 import {
@@ -355,8 +356,8 @@ const Home: NextPage = () => {
               Writing &amp; Code
             </h2>
             <p className={styles.sectionSubtitle}>
-              Technical publication on Chrome for Developers, an interactive
-              Rust/WebAssembly build, and selected open source repositories.
+              Technical publication on Chrome for Developers, interactive
+              engineering showcases, and selected open source repositories.
             </p>
           </div>
 
@@ -426,6 +427,9 @@ const Home: NextPage = () => {
                 </a>
               </div>
             </article>
+
+            {/* Interactive ML Portfolio Risk Manager Backtest Explorer */}
+            <PortfolioRiskCard showcase={RESUME.portfolioRiskShowcase} />
 
             {/* Interactive Rust + WebAssembly Showcase */}
             <HammerBrosCard showcase={RESUME.interactiveShowcase} />

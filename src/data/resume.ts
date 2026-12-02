@@ -103,6 +103,7 @@ export interface ResumeData {
   readonly experience: ReadonlyArray<CompanyExperience>;
   readonly featuredPublication: FeaturedPublication;
   readonly interactiveShowcase: InteractiveShowcase;
+  readonly portfolioRiskShowcase: InteractiveShowcase;
   readonly repositories: ReadonlyArray<RepositoryItem>;
   readonly education: ReadonlyArray<EducationEntry>;
   readonly engineeringDomains: ReadonlyArray<string>;
@@ -298,13 +299,35 @@ export const RESUME: ResumeData = {
       { label: "Global", keys: "B Bot Bro · P Pause · R Replay" },
     ],
   },
+  portfolioRiskShowcase: {
+    id: "portfolio-risk-manager",
+    badge: "Interactive Backtest",
+    stackLabel: "Python · Online Convex Optimization · Canvas2D",
+    title: "ML Portfolio Risk Manager",
+    repoUrl: "https://github.com/jsontm/ml_portfolio_risk_manager",
+    liveUrl: "https://jsontm.github.io/ml_portfolio_risk_manager/",
+    summary:
+      "Zero-dependency Online Convex Optimization (OCO) and bandit portfolio allocation engine comparing 13 strictly causal strategies—FTL, Cover BCRP, Exponentiated Gradient, Simplex FTRL, FTRL-Proximal/RDA/Xiao-RDA/FOBOS, Epsilon-Greedy, and volatility/drawdown risk overlays—across three calendar-aligned equity regimes.",
+    topics: [
+      "Online Convex Optimization",
+      "FTRL-Proximal & RDA",
+      "Cover BCRP & EG",
+      "Volatility & Drawdown Overlay",
+      "Zero-Lookahead Backtester",
+    ],
+    controls: [
+      { label: "Universes", keys: "Bull (5) · Mixed (5) · Aligned (15)" },
+      { label: "Views", keys: "Returns · Drawdown · Risk-Return · Table" },
+      { label: "Assumptions", keys: "10 bps Cost · 500 MC Trials" },
+    ],
+  },
   repositories: [
     {
       name: "ml_portfolio_risk_manager",
       language: "Python",
       url: "https://github.com/jsontm/ml_portfolio_risk_manager",
       description:
-        "Online Convex Optimization (FTL, FTRL with OPGD/RDA, Epsilon-Greedy) applied to real-time financial portfolio selection.",
+        "Zero-dependency Online Convex Optimization (FTL, Cover BCRP, EG, FTRL-Proximal/RDA/FOBOS, Epsilon-Greedy) with causal risk overlays and statistical significance testing.",
     },
     {
       name: "meta_reinforcement_learning_aws_deep_racer",
