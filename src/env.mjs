@@ -14,6 +14,7 @@ const server = z.object({
  */
 const client = z.object({
   NEXT_PUBLIC_HAMMER_BROS_URL: z.string().url().optional(),
+  NEXT_PUBLIC_PORTFOLIO_RISK_URL: z.string().url().optional(),
 });
 
 /**
@@ -25,6 +26,7 @@ const client = z.object({
 const processEnv = {
   NODE_ENV: process.env.NODE_ENV,
   NEXT_PUBLIC_HAMMER_BROS_URL: process.env.NEXT_PUBLIC_HAMMER_BROS_URL,
+  NEXT_PUBLIC_PORTFOLIO_RISK_URL: process.env.NEXT_PUBLIC_PORTFOLIO_RISK_URL,
 };
 
 // Don't touch the part below

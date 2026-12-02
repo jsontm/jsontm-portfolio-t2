@@ -220,3 +220,24 @@ export function PlayIcon({ className, size = 15 }: IconProps) {
     </svg>
   );
 }
+
+export function ChartLineIcon({ className, size = 15 }: IconProps) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M2.25 12.75H13.75M3.25 10.25L6.25 7.25L8.75 9.25L13 4.25"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
