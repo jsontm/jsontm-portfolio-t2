@@ -171,11 +171,12 @@ export function PortfolioRiskCard({ showcase }: PortfolioRiskCardProps) {
                     <span className={styles.dotAmber} />
                     <span className={styles.dotEmerald} />
                   </span>
-                  <span>Interactive Canvas2D Backtest Explorer · 13 Strategies</span>
+                  <span>Interactive Canvas2D Backtest Explorer · 20 Strategies</span>
                 </span>
                 <p className={styles.previewHeadline}>
-                  Inspect cumulative returns, underwater drawdowns, risk-return
-                  frontiers, and transaction-cost drag directly inline.
+                  Inspect cumulative returns, drawdowns, 63d rolling Sharpe,
+                  weekly asset allocations, conformal tail-risk overlays, and
+                  multi-bps cost sweeps directly inline.
                 </p>
                 <ul className={styles.controlChips} aria-label="Explorer highlights">
                   {showcase.controls.map((control) => (
