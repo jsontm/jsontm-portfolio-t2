@@ -307,18 +307,18 @@ export const RESUME: ResumeData = {
     repoUrl: "https://github.com/jsontm/ml_portfolio_risk_manager",
     liveUrl: "https://jsontm.github.io/ml_portfolio_risk_manager/",
     summary:
-      "Zero-dependency Online Convex Optimization (OCO) and bandit portfolio allocation engine comparing 13 strictly causal strategies—FTL, Cover BCRP, Exponentiated Gradient, Simplex FTRL, FTRL-Proximal/RDA/Xiao-RDA/FOBOS, Epsilon-Greedy, and volatility/drawdown risk overlays—across three calendar-aligned equity regimes.",
+      "Zero-dependency Online Portfolio Selection (OPS), bandit, and conformal risk engine comparing 20 strictly causal strategies—including Optimistic Log-Barrier FTRL (2023), Soft-Bayes, Damped ONS, Tsallis-INF, L1-KL turnover regularization, DtACI conformal tail-risk control, and scale-free AdaHedge—with Newey-West HAC, Deflated Sharpe, and BH-FDR inference.",
     topics: [
-      "Online Convex Optimization",
-      "FTRL-Proximal & RDA",
-      "Cover BCRP & EG",
-      "Volatility & Drawdown Overlay",
-      "Zero-Lookahead Backtester",
+      "Online Portfolio Selection",
+      "Log-Barrier FTRL & Damped ONS",
+      "Conformal Tail-Risk (DtACI)",
+      "L1-KL Turnover & AdaHedge",
+      "DSR / HAC / FDR Inference",
     ],
     controls: [
-      { label: "Universes", keys: "Bull (5) · Mixed (5) · Aligned (15)" },
-      { label: "Views", keys: "Returns · Drawdown · Risk-Return · Table" },
-      { label: "Assumptions", keys: "10 bps Cost · 500 MC Trials" },
+      { label: "Universes", keys: "Bull (5) · Mixed (5) · Multi-Regime (15) · Modern ETFs (9)" },
+      { label: "Views", keys: "Return · Drawdown · 63d Sharpe · Allocation · Frontier · Metrics" },
+      { label: "Cost Regimes", keys: "0 / 10 / 25 / 50 bps · 500 MC Trials" },
     ],
   },
   repositories: [
@@ -327,7 +327,7 @@ export const RESUME: ResumeData = {
       language: "Python",
       url: "https://github.com/jsontm/ml_portfolio_risk_manager",
       description:
-        "Zero-dependency Online Convex Optimization (FTL, Cover BCRP, EG, FTRL-Proximal/RDA/FOBOS, Epsilon-Greedy) with causal risk overlays and statistical significance testing.",
+        "Zero-dependency Online Portfolio Selection & conformal risk engine (20 causal strategies: Log-Barrier FTRL, Soft-Bayes, Damped ONS, Tsallis-INF, AdaHedge, DtACI, L1-KL turnover overlays) with DSR, Newey-West HAC, and FDR testing.",
     },
     {
       name: "meta_reinforcement_learning_aws_deep_racer",
