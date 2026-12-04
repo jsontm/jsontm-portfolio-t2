@@ -6,6 +6,9 @@ import { z } from "zod";
  */
 const server = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  CONTACT_TO_EMAIL: z.string().email().optional(),
+  CONTACT_FROM_EMAIL: z.string().min(1).optional(),
 });
 
 /**
@@ -25,6 +28,9 @@ const client = z.object({
  */
 const processEnv = {
   NODE_ENV: process.env.NODE_ENV,
+  RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
+  CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL || undefined,
+  CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL || undefined,
   NEXT_PUBLIC_HAMMER_BROS_URL: process.env.NEXT_PUBLIC_HAMMER_BROS_URL,
   NEXT_PUBLIC_PORTFOLIO_RISK_URL: process.env.NEXT_PUBLIC_PORTFOLIO_RISK_URL,
 };

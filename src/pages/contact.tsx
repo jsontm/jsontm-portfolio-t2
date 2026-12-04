@@ -11,6 +11,7 @@ import { SiteFooter } from "~/components/SiteFooter";
 import { SiteHeader } from "~/components/SiteHeader";
 import { RESUME } from "~/data/resume";
 import { cx } from "~/lib/cx";
+import { type ContactApiResponse } from "~/pages/api/contact";
 import styles from "./contact.module.css";
 
 type SubmitStatus = "idle" | "submitting" | "success" | "error";
@@ -23,6 +24,13 @@ interface FormErrors {
 }
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function isContactApiResponse(value: unknown): value is ContactApiResponse {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  return "ok" in value && typeof (value as { ok: unknown }).ok === "boolean";
+}
 
 const ContactPage: NextPage = () => {
   const [name, setName] = useState("");
@@ -68,25 +76,40 @@ const ContactPage: NextPage = () => {
     setStatus("submitting");
 
     try {
-      const payload = new URLSearchParams({
-        "form-name": "contact",
-        "bot-field": botField,
-        name: name.trim(),
-        email: email.trim(),
-        subject: subject.trim(),
-        message: message.trim(),
-      });
-
-      const response = await fetch("/__forms.html", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
+          "Content-Type": "application/json",
         },
-        body: payload.toString(),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+          botField,
+        }),
       });
 
-      if (!response.ok) {
-        throw new Error(`Submission returned HTTP ${response.status}`);
+      let payload: ContactApiResponse | null = null;
+      try {
+        const raw: unknown = await response.json();
+        if (isContactApiResponse(raw)) {
+          payload = raw;
+        }
+      } catch {
+        payload = null;
+      }
+
+      if (!response.ok || !payload?.ok) {
+        if (payload?.fieldErrors) {
+          setErrors(payload.fieldErrors);
+        }
+        setStatus("error");
+        setSubmitError(
+          payload?.error ??
+            "Unable to send your message right now. Please try again shortly or reach out via LinkedIn.",
+        );
+        return;
       }
 
       setStatus("success");
@@ -99,7 +122,7 @@ const ContactPage: NextPage = () => {
     } catch {
       setStatus("error");
       setSubmitError(
-        "Unable to submit the form right now. Please try again shortly or reach out via LinkedIn.",
+        "Unable to send your message right now. Please try again shortly or reach out via LinkedIn.",
       );
     }
   };
@@ -197,9 +220,10 @@ const ContactPage: NextPage = () => {
                 <div className={styles.successIcon}>
                   <CheckCircleIcon size={24} />
                 </div>
-                <h2 className={styles.successTitle}>Message received</h2>
+                <h2 className={styles.successTitle}>Message sent</h2>
                 <p className={styles.successText}>
-                  Thank you for reaching out. Your submission has been recorded.
+                  Thank you for reaching out. Your message has been delivered
+                  and I will follow up using the reply-to email you provided.
                 </p>
                 <div className={styles.successActions}>
                   <button
@@ -218,17 +242,14 @@ const ContactPage: NextPage = () => {
             ) : (
               <form
                 id="contact-form"
-                name="contact"
                 method="POST"
-                action="/__forms.html"
+                action="/api/contact"
                 className={styles.form}
                 onSubmit={(event) => {
                   void handleSubmit(event);
                 }}
                 noValidate
               >
-                <input type="hidden" name="form-name" value="contact" />
-
                 <div className={styles.honeypot} aria-hidden="true">
                   <label htmlFor="contact-bot-field">
                     Do not fill out this field
@@ -408,7 +429,7 @@ const ContactPage: NextPage = () => {
 
                 <div className={styles.formFooter}>
                   <p className={styles.formNote}>
-                    Submitted securely via Netlify Forms.
+                    Your message will be forwarded directly via email.
                   </p>
                   <button
                     type="submit"
