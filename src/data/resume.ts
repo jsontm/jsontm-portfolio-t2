@@ -307,13 +307,13 @@ export const RESUME: ResumeData = {
     repoUrl: "https://github.com/jsontm/ml_portfolio_risk_manager",
     liveUrl: "https://jsontm.github.io/ml_portfolio_risk_manager/",
     summary:
-      "Zero-dependency Online Portfolio Selection (OPS), bandit, and conformal risk engine comparing 20 strictly causal strategies—including Optimistic Log-Barrier FTRL (2023), Soft-Bayes, Damped ONS, Tsallis-INF, L1-KL turnover regularization, DtACI conformal tail-risk control, and scale-free AdaHedge—with Newey-West HAC, Deflated Sharpe, and BH-FDR inference.",
+      "Zero-dependency Online Portfolio Selection (OPS), bandit, and conformal risk engine comparing 25 strictly causal strategies—including Composite-Cost Log-Barrier FTRL, Volumetric-Barrier FTRL (2025), Dim-Scaled Damped ONS & LB-ONS, Maximally Coupled Tsallis-INF, DtACI Conformal VaR/CVaR, and Fixed-Share AdaHedge—with Newey-West HAC, Deflated Sharpe, and BH-FDR inference.",
     topics: [
       "Online Portfolio Selection",
-      "Log-Barrier FTRL & Damped ONS",
-      "Conformal Tail-Risk (DtACI)",
-      "L1-KL Turnover & AdaHedge",
-      "DSR / HAC / FDR Inference",
+      "Composite & Volumetric-Barrier FTRL",
+      "Dim-Scaled Damped ONS & LB-ONS",
+      "Conformal VaR/CVaR (DtACI)",
+      "Fixed-Share AdaHedge & DSR/FDR",
     ],
     controls: [
       { label: "Universes", keys: "Bull (5) · Mixed (5) · Multi-Regime (15) · Modern ETFs (9)" },
@@ -327,7 +327,7 @@ export const RESUME: ResumeData = {
       language: "Python",
       url: "https://github.com/jsontm/ml_portfolio_risk_manager",
       description:
-        "Zero-dependency Online Portfolio Selection & conformal risk engine (20 causal strategies: Log-Barrier FTRL, Soft-Bayes, Damped ONS, Tsallis-INF, AdaHedge, DtACI, L1-KL turnover overlays) with DSR, Newey-West HAC, and FDR testing.",
+        "Zero-dependency Online Portfolio Selection & conformal risk engine (25 causal strategies: Composite-Cost & Volumetric-Barrier FTRL, LB-ONS, Maximally Coupled Tsallis-INF, Fixed-Share AdaHedge, DtACI Conformal VaR/CVaR) with DSR, Newey-West HAC, and FDR testing.",
     },
     {
       name: "meta_reinforcement_learning_aws_deep_racer",

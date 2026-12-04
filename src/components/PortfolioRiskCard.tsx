@@ -171,7 +171,7 @@ export function PortfolioRiskCard({ showcase }: PortfolioRiskCardProps) {
                     <span className={styles.dotAmber} />
                     <span className={styles.dotEmerald} />
                   </span>
-                  <span>Interactive Canvas2D Backtest Explorer · 20 Strategies</span>
+                  <span>Interactive Canvas2D Backtest Explorer · 25 Strategies</span>
                 </span>
                 <p className={styles.previewHeadline}>
                   Inspect cumulative returns, drawdowns, 63d rolling Sharpe,
