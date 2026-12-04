@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { ArrowUpRightIcon, CloseIcon, PlayIcon } from "~/components/Icons";
 import { type InteractiveShowcase } from "~/data/resume";
 import { env } from "~/env.mjs";
@@ -59,6 +59,40 @@ function detectTouchSurface(): boolean {
   return noHover && hasTouchPoints;
 }
 
+function subscribeStaticClientValue(): () => void {
+  return () => undefined;
+}
+
+function subscribeTouchSurface(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") {
+    return () => undefined;
+  }
+
+  const queries =
+    typeof window.matchMedia === "function"
+      ? [
+          window.matchMedia("(pointer: coarse)"),
+          window.matchMedia("(hover: none)"),
+        ]
+      : [];
+
+  for (const mql of queries) {
+    if (typeof mql.addEventListener === "function") {
+      mql.addEventListener("change", onStoreChange);
+    }
+  }
+  window.addEventListener("resize", onStoreChange, { passive: true });
+
+  return () => {
+    for (const mql of queries) {
+      if (typeof mql.removeEventListener === "function") {
+        mql.removeEventListener("change", onStoreChange);
+      }
+    }
+    window.removeEventListener("resize", onStoreChange);
+  };
+}
+
 function buildUrls(
   baseUrl: string,
   controlsOverride: "touch" | "desktop" | null,
@@ -94,10 +128,17 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [frameHeight, setFrameHeight] = useState<number | null>(null);
-  const [isMobileSurface, setIsMobileSurface] = useState(false);
-  const [controlsOverride, setControlsOverride] = useState<
-    "touch" | "desktop" | null
-  >(null);
+
+  const controlsOverride = useSyncExternalStore<"touch" | "desktop" | null>(
+    subscribeStaticClientValue,
+    readControlsOverride,
+    () => null,
+  );
+  const isMobileSurface = useSyncExternalStore(
+    subscribeTouchSurface,
+    detectTouchSurface,
+    () => false,
+  );
 
   const configuredBaseUrl = env.NEXT_PUBLIC_HAMMER_BROS_URL ?? showcase.liveUrl;
 
@@ -105,37 +146,6 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
     () => buildUrls(configuredBaseUrl, controlsOverride),
     [configuredBaseUrl, controlsOverride],
   );
-
-  useEffect(() => {
-    setControlsOverride(readControlsOverride());
-    setIsMobileSurface(detectTouchSurface());
-
-    if (typeof window.matchMedia !== "function") {
-      return;
-    }
-
-    const queries = [
-      window.matchMedia("(pointer: coarse)"),
-      window.matchMedia("(hover: none)"),
-    ];
-    const handleChange = () => {
-      setIsMobileSurface(detectTouchSurface());
-    };
-
-    for (const mql of queries) {
-      if (typeof mql.addEventListener === "function") {
-        mql.addEventListener("change", handleChange);
-      }
-    }
-
-    return () => {
-      for (const mql of queries) {
-        if (typeof mql.removeEventListener === "function") {
-          mql.removeEventListener("change", handleChange);
-        }
-      }
-    };
-  }, []);
 
   useEffect(() => {
     if (!isPlaying) {
