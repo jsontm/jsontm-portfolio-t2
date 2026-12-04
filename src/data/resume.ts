@@ -61,7 +61,7 @@ export interface InteractiveShowcase {
   readonly summary: string;
   readonly topics: ReadonlyArray<string>;
   readonly controls: ReadonlyArray<InteractiveShowcaseControl>;
-  readonly mobileControls: ReadonlyArray<InteractiveShowcaseControl>;
+  readonly mobileControls?: ReadonlyArray<InteractiveShowcaseControl>;
 }
 
 export interface RepositoryItem {
@@ -286,7 +286,7 @@ export const RESUME: ResumeData = {
     repoUrl: "https://github.com/jsontm/HammerBros",
     liveUrl: "https://jsontm.github.io/HammerBros/",
     summary:
-      "Two-player co-op dungeon wave-survival brawler built with a pure-Rust simulation core shared between a native ggez desktop client and a wasm-bindgen + HTML5 Canvas2D web build—featuring 5 escalating waves, directional swept-arc hammer combat, buddy-revive, and a 1P + Bot Bro mode.",
+      "Two-player co-op dungeon wave-survival brawler built with a pure-Rust simulation core shared between a native ggez desktop client and a wasm-bindgen + HTML5 Canvas2D web build—featuring 10 escalating waves, directional swept-arc hammer combat, buddy-revive, and a 1P + Bot Bro mode.",
     topics: [
       "Rust",
       "WebAssembly",
