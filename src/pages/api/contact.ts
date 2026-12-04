@@ -33,8 +33,8 @@ const contactPayloadSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("Please enter a valid reply-to email address.")
-    .max(254, "Email address is too long."),
+    .max(254, "Email address is too long.")
+    .pipe(z.email("Please enter a valid reply-to email address.")),
   subject: z
     .string()
     .trim()
@@ -188,7 +188,7 @@ export default async function handler(
 
   const parsed = contactPayloadSchema.safeParse(req.body);
   if (!parsed.success) {
-    const flattened = parsed.error.flatten().fieldErrors;
+    const flattened = z.flattenError(parsed.error).fieldErrors;
     res.status(400).json({
       ok: false,
       error: "Please check the highlighted fields and try again.",

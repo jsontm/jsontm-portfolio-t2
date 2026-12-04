@@ -29,7 +29,7 @@ function isContactApiResponse(value: unknown): value is ContactApiResponse {
   if (typeof value !== "object" || value === null) {
     return false;
   }
-  return "ok" in value && typeof (value as { ok: unknown }).ok === "boolean";
+  return "ok" in value && typeof value.ok === "boolean";
 }
 
 const ContactPage: NextPage = () => {

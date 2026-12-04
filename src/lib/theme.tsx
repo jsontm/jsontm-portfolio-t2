@@ -2,8 +2,7 @@ import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -25,6 +24,14 @@ const ThemeContext = createContext<ThemeContextValue>({
   toggleTheme: () => undefined,
 });
 
+const themeListeners = new Set<() => void>();
+
+function notifyThemeListeners(): void {
+  for (const listener of themeListeners) {
+    listener();
+  }
+}
+
 function readDocumentTheme(): Theme {
   if (typeof document === "undefined") {
     return "dark";
@@ -33,12 +40,7 @@ function readDocumentTheme(): Theme {
   return attr === "light" ? "light" : "dark";
 }
 
-function applyDocumentTheme(next: Theme): void {
-  if (typeof document === "undefined") {
-    return;
-  }
-  document.documentElement.setAttribute("data-theme", next);
-  document.documentElement.style.colorScheme = next;
+function syncThemeColorMeta(next: Theme): void {
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   if (themeColorMeta) {
     themeColorMeta.setAttribute(
@@ -46,46 +48,67 @@ function applyDocumentTheme(next: Theme): void {
       next === "light" ? "#f7f6f2" : "#090b10",
     );
   }
+}
+
+function applyDocumentTheme(next: Theme): void {
+  if (typeof document === "undefined") {
+    return;
+  }
+  document.documentElement.setAttribute("data-theme", next);
+  document.documentElement.style.colorScheme = next;
+  syncThemeColorMeta(next);
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, next);
   } catch {
     // Ignore storage errors (e.g., private browsing restrictions).
   }
+  notifyThemeListeners();
+}
+
+function subscribeTheme(listener: () => void): () => void {
+  themeListeners.add(listener);
+
+  const handleStorage = (event: StorageEvent) => {
+    if (event.key !== THEME_STORAGE_KEY) {
+      return;
+    }
+    const next: Theme = event.newValue === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    document.documentElement.style.colorScheme = next;
+    syncThemeColorMeta(next);
+    listener();
+  };
+
+  window.addEventListener("storage", handleStorage);
+  return () => {
+    themeListeners.delete(listener);
+    window.removeEventListener("storage", handleStorage);
+  };
+}
+
+function subscribeHydration(): () => void {
+  return () => undefined;
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setThemeState(readDocumentTheme());
-    setMounted(true);
-
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key !== THEME_STORAGE_KEY) {
-        return;
-      }
-      const next: Theme = event.newValue === "light" ? "light" : "dark";
-      setThemeState(next);
-      document.documentElement.setAttribute("data-theme", next);
-      document.documentElement.style.colorScheme = next;
-    };
-
-    window.addEventListener("storage", handleStorage);
-    return () => window.removeEventListener("storage", handleStorage);
-  }, []);
+  const theme = useSyncExternalStore<Theme>(
+    subscribeTheme,
+    readDocumentTheme,
+    () => "dark",
+  );
+  const mounted = useSyncExternalStore(
+    subscribeHydration,
+    () => true,
+    () => false,
+  );
 
   const setTheme = useCallback((next: Theme) => {
-    setThemeState(next);
     applyDocumentTheme(next);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setThemeState((current) => {
-      const next: Theme = current === "dark" ? "light" : "dark";
-      applyDocumentTheme(next);
-      return next;
-    });
+    const current = readDocumentTheme();
+    applyDocumentTheme(current === "dark" ? "light" : "dark");
   }, []);
 
   return (

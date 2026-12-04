@@ -7,7 +7,7 @@ import { z } from "zod";
 const server = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]),
   RESEND_API_KEY: z.string().min(1).optional(),
-  CONTACT_TO_EMAIL: z.string().email().optional(),
+  CONTACT_TO_EMAIL: z.email().optional(),
   CONTACT_FROM_EMAIL: z.string().min(1).optional(),
 });
 
@@ -16,8 +16,8 @@ const server = z.object({
  * built with invalid env vars. To expose them to the client, prefix them with `NEXT_PUBLIC_`.
  */
 const client = z.object({
-  NEXT_PUBLIC_HAMMER_BROS_URL: z.string().url().optional(),
-  NEXT_PUBLIC_PORTFOLIO_RISK_URL: z.string().url().optional(),
+  NEXT_PUBLIC_HAMMER_BROS_URL: z.url().optional(),
+  NEXT_PUBLIC_PORTFOLIO_RISK_URL: z.url().optional(),
 });
 
 /**
@@ -31,39 +31,42 @@ const processEnv = {
   RESEND_API_KEY: process.env.RESEND_API_KEY || undefined,
   CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL || undefined,
   CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL || undefined,
-  NEXT_PUBLIC_HAMMER_BROS_URL: process.env.NEXT_PUBLIC_HAMMER_BROS_URL,
-  NEXT_PUBLIC_PORTFOLIO_RISK_URL: process.env.NEXT_PUBLIC_PORTFOLIO_RISK_URL,
+  NEXT_PUBLIC_HAMMER_BROS_URL:
+    process.env.NEXT_PUBLIC_HAMMER_BROS_URL || undefined,
+  NEXT_PUBLIC_PORTFOLIO_RISK_URL:
+    process.env.NEXT_PUBLIC_PORTFOLIO_RISK_URL || undefined,
 };
 
 // Don't touch the part below
 // --------------------------
 
-const merged = server.merge(client);
+const merged = z.object({
+  ...server.shape,
+  ...client.shape,
+});
 
-/** @typedef {z.input<typeof merged>} MergedInput */
 /** @typedef {z.infer<typeof merged>} MergedOutput */
-/** @typedef {z.SafeParseReturnType<MergedInput, MergedOutput>} MergedSafeParseReturn */
 
-let env = /** @type {MergedOutput} */ (process.env);
+let env = /** @type {MergedOutput} */ (
+  /** @type {unknown} */ (process.env)
+);
 
 if (!!process.env.SKIP_ENV_VALIDATION == false) {
   const isServer = typeof window === "undefined";
 
-  const parsed = /** @type {MergedSafeParseReturn} */ (
-    isServer
-      ? merged.safeParse(processEnv) // on server we can validate all env vars
-      : client.safeParse(processEnv) // on client we can only validate the ones that are exposed
-  );
+  const parsed = isServer
+    ? merged.safeParse(processEnv) // on server we can validate all env vars
+    : client.safeParse(processEnv); // on client we can only validate the ones that are exposed
 
   if (parsed.success === false) {
     console.error(
       "❌ Invalid environment variables:",
-      parsed.error.flatten().fieldErrors,
+      z.flattenError(parsed.error).fieldErrors,
     );
     throw new Error("Invalid environment variables");
   }
 
-  env = new Proxy(parsed.data, {
+  env = new Proxy(/** @type {MergedOutput} */ (parsed.data), {
     get(target, prop) {
       if (typeof prop !== "string") return undefined;
       // Throw a descriptive error if a server-side env var is accessed on the client

@@ -49,14 +49,14 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ activePage, onPrint }: SiteHeaderProps) {
   const { theme, mounted, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState<NavSectionId | null>(
-    activePage === "contact" ? "contact" : null,
-  );
+  const [scrollSection, setScrollSection] = useState<NavSectionId | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const activeSection: NavSectionId | null =
+    activePage === "contact" ? "contact" : scrollSection;
 
   useEffect(() => {
     if (activePage !== "home") {
-      setActiveSection("contact");
       return;
     }
 
@@ -68,12 +68,12 @@ export function SiteHeader({ activePage, onPrint }: SiteHeaderProps) {
       const documentHeight = document.documentElement.scrollHeight;
 
       if (scrollY < 140) {
-        setActiveSection(null);
+        setScrollSection(null);
         return;
       }
 
       if (scrollY + viewportHeight >= documentHeight - 48) {
-        setActiveSection("contact");
+        setScrollSection("contact");
         return;
       }
 
@@ -91,10 +91,10 @@ export function SiteHeader({ activePage, onPrint }: SiteHeaderProps) {
         }
       }
 
-      setActiveSection(current);
+      setScrollSection(current);
     };
 
-    const handleScroll = () => {
+    const scheduleCompute = () => {
       if (rafId !== 0) {
         return;
       }
@@ -104,13 +104,13 @@ export function SiteHeader({ activePage, onPrint }: SiteHeaderProps) {
       });
     };
 
-    computeActiveSection();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", handleScroll, { passive: true });
+    scheduleCompute();
+    window.addEventListener("scroll", scheduleCompute, { passive: true });
+    window.addEventListener("resize", scheduleCompute, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", handleScroll);
+      window.removeEventListener("scroll", scheduleCompute);
+      window.removeEventListener("resize", scheduleCompute);
       if (rafId !== 0) {
         window.cancelAnimationFrame(rafId);
       }
