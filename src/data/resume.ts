@@ -61,6 +61,7 @@ export interface InteractiveShowcase {
   readonly summary: string;
   readonly topics: ReadonlyArray<string>;
   readonly controls: ReadonlyArray<InteractiveShowcaseControl>;
+  readonly mobileControls: ReadonlyArray<InteractiveShowcaseControl>;
 }
 
 export interface RepositoryItem {
@@ -296,6 +297,11 @@ export const RESUME: ResumeData = {
       { label: "Bro 1", keys: "WASD + Space / F" },
       { label: "Bro 2", keys: "Arrows + Enter / RShift" },
       { label: "Global", keys: "B Bot Bro · P Pause · R Replay" },
+    ],
+    mobileControls: [
+      { label: "Move", keys: "On-screen Thumbstick" },
+      { label: "Attack", keys: "SMASH Button" },
+      { label: "Mode", keys: "1P + Bot Bro (Auto)" },
     ],
   },
   repositories: [

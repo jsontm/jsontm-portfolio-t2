@@ -14,10 +14,55 @@ interface ResizeMessageData {
   height?: unknown;
 }
 
-const MIN_FRAME_HEIGHT = 360;
+const MIN_FRAME_HEIGHT = 300;
 const MAX_FRAME_HEIGHT = 920;
 
-function buildUrls(baseUrl: string): {
+function readControlsOverride(): "touch" | "desktop" | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+  try {
+    const param = new URLSearchParams(window.location.search).get("controls");
+    if (param === "touch" || param === "mobile") {
+      return "touch";
+    }
+    if (param === "desktop" || param === "keyboard") {
+      return "desktop";
+    }
+  } catch {
+    // Ignore malformed query strings.
+  }
+  return null;
+}
+
+function detectTouchSurface(): boolean {
+  const override = readControlsOverride();
+  if (override === "touch") {
+    return true;
+  }
+  if (override === "desktop") {
+    return false;
+  }
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const noHover = window.matchMedia("(hover: none)").matches;
+  const hasTouchPoints =
+    typeof navigator !== "undefined" && navigator.maxTouchPoints > 0;
+
+  if (coarsePointer && (noHover || window.innerWidth <= 1024)) {
+    return true;
+  }
+
+  return noHover && hasTouchPoints;
+}
+
+function buildUrls(
+  baseUrl: string,
+  controlsOverride: "touch" | "desktop" | null,
+): {
   readonly standaloneUrl: string;
   readonly embedUrl: string;
   readonly origin: string | null;
@@ -26,6 +71,10 @@ function buildUrls(baseUrl: string): {
     const standalone = new URL(baseUrl);
     const embed = new URL(baseUrl);
     embed.searchParams.set("embed", "1");
+    if (controlsOverride) {
+      standalone.searchParams.set("controls", controlsOverride);
+      embed.searchParams.set("controls", controlsOverride);
+    }
     return {
       standaloneUrl: standalone.toString(),
       embedUrl: embed.toString(),
@@ -45,13 +94,48 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [frameHeight, setFrameHeight] = useState<number | null>(null);
+  const [isMobileSurface, setIsMobileSurface] = useState(false);
+  const [controlsOverride, setControlsOverride] = useState<
+    "touch" | "desktop" | null
+  >(null);
 
   const configuredBaseUrl = env.NEXT_PUBLIC_HAMMER_BROS_URL ?? showcase.liveUrl;
 
   const { standaloneUrl, embedUrl, origin } = useMemo(
-    () => buildUrls(configuredBaseUrl),
-    [configuredBaseUrl],
+    () => buildUrls(configuredBaseUrl, controlsOverride),
+    [configuredBaseUrl, controlsOverride],
   );
+
+  useEffect(() => {
+    setControlsOverride(readControlsOverride());
+    setIsMobileSurface(detectTouchSurface());
+
+    if (typeof window.matchMedia !== "function") {
+      return;
+    }
+
+    const queries = [
+      window.matchMedia("(pointer: coarse)"),
+      window.matchMedia("(hover: none)"),
+    ];
+    const handleChange = () => {
+      setIsMobileSurface(detectTouchSurface());
+    };
+
+    for (const mql of queries) {
+      if (typeof mql.addEventListener === "function") {
+        mql.addEventListener("change", handleChange);
+      }
+    }
+
+    return () => {
+      for (const mql of queries) {
+        if (typeof mql.removeEventListener === "function") {
+          mql.removeEventListener("change", handleChange);
+        }
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!isPlaying) {
@@ -93,6 +177,10 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
     setIsLoaded(false);
     setFrameHeight(null);
   };
+
+  const activeControls = isMobileSurface
+    ? showcase.mobileControls
+    : showcase.controls;
 
   return (
     <article
@@ -140,13 +228,17 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
                     <span className={styles.broDotOne} />
                     <span className={styles.broDotTwo} />
                   </span>
-                  <span>Live WebAssembly Build · 1P + Bot Bro or 2P Local</span>
+                  <span>
+                    {isMobileSurface
+                      ? "Live WebAssembly Build · Touch Controls + Bot Bro"
+                      : "Live WebAssembly Build · 1P + Bot Bro or 2P Local"}
+                  </span>
                 </span>
                 <p className={styles.previewHeadline}>
                   Play all 5 co-op waves directly in your browser.
                 </p>
                 <ul className={styles.controlChips} aria-label="Game controls">
-                  {showcase.controls.map((control) => (
+                  {activeControls.map((control) => (
                     <li key={control.label} className={styles.controlChip}>
                       <span className={styles.controlLabel}>
                         {control.label}:
@@ -187,8 +279,9 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
             />
             <div className={styles.stageBar}>
               <span>
-                Click inside the arena to focus controls · B toggles Bot Bro · P
-                pauses · R replays
+                {isMobileSurface
+                  ? "Drag left thumbstick to move · Tap SMASH to swing · 1P + Bot Bro"
+                  : "Click inside the arena to focus controls · B toggles Bot Bro · P pauses · R replays"}
               </span>
               <button
                 type="button"
