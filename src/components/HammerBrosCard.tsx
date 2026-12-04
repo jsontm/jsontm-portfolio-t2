@@ -179,7 +179,7 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
   };
 
   const activeControls = isMobileSurface
-    ? showcase.mobileControls
+    ? showcase.mobileControls ?? showcase.controls
     : showcase.controls;
 
   return (
@@ -235,7 +235,7 @@ export function HammerBrosCard({ showcase }: HammerBrosCardProps) {
                   </span>
                 </span>
                 <p className={styles.previewHeadline}>
-                  Play all 5 co-op waves directly in your browser.
+                  Play all 10 co-op waves directly in your browser.
                 </p>
                 <ul className={styles.controlChips} aria-label="Game controls">
                   {activeControls.map((control) => (
