@@ -171,12 +171,13 @@ export function PortfolioRiskCard({ showcase }: PortfolioRiskCardProps) {
                     <span className={styles.dotAmber} />
                     <span className={styles.dotEmerald} />
                   </span>
-                  <span>Interactive Canvas2D Backtest Explorer · 27 Strategies &amp; Quant Lab</span>
+                  <span>Interactive Canvas2D Backtest Explorer · 28 Strategies &amp; Quant Lab</span>
                 </span>
                 <p className={styles.previewHeadline}>
                   Inspect cumulative returns, anytime-valid Alpha E-Processes,
-                  drawdowns, 63d rolling Sharpe, weekly allocations, live custom
-                  blends, and stationary block-bootstrap stress fans directly inline.
+                  drawdowns, 63d excess Sharpe, signed Euler risk budgets,
+                  custom blends, block-bootstrap stress fans, and live CSCV
+                  overfitting diagnostics directly inline.
                 </p>
                 <ul className={styles.controlChips} aria-label="Explorer highlights">
                   {showcase.controls.map((control) => (

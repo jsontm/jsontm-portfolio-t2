@@ -313,18 +313,18 @@ export const RESUME: ResumeData = {
     repoUrl: "https://github.com/jsontm/ml_portfolio_risk_manager",
     liveUrl: "https://jsontm.github.io/ml_portfolio_risk_manager/",
     summary:
-      "Zero-dependency Online Portfolio Selection (OPS), risk-parity, bandit, and conformal tail-risk engine comparing 27 strictly causal strategies—including Multi-Scale Dynamic & Composite-Cost LB-FTRL, Online Risk Parity (Spinu ERC), Volumetric-Barrier FTRL (2025), Dim-Scaled Damped ONS & LB-ONS, Maximally Coupled Tsallis-INF, DtACI Conformal VaR/CVaR, and Fixed-Share AdaHedge—with Numeraire E-Processes, Wang-Ramdas e-BH, Newey-West HAC, Deflated Sharpe, and an interactive Quant Lab.",
+      "Zero-dependency Online Portfolio Selection (OPS), hierarchical risk-parity, bandit, and conformal tail-risk engine comparing 28 strictly causal strategies—including Multi-Scale Dynamic & Composite-Cost LB-FTRL, Ward Correlation-Space Online Schur, Online Risk Parity (Spinu ERC), Volumetric-Barrier FTRL (2025), Dim-Scaled Damped ONS & LB-ONS, Maximally Coupled Tsallis-INF, DtACI Conformal VaR/CVaR, and Fixed-Share AdaHedge—with Numeraire E-Processes, Wang-Ramdas e-BH, exact CSCV PBO & MinBTL, signed causal Euler risk budgets, and an interactive Quant Lab.",
     topics: [
       "Online Portfolio Selection",
-      "Dynamic & Volumetric-Barrier FTRL",
-      "Online Risk Parity & DtACI CVaR",
-      "Numeraire E-Processes & e-BH",
-      "Interactive Quant Lab",
+      "Hierarchical Schur & Spinu ERC",
+      "DtACI Conformal VaR/CVaR",
+      "E-Processes, e-BH & CSCV PBO",
+      "Euler Risk Budgets & Quant Lab",
     ],
     controls: [
       { label: "Universes", keys: "Bull (5) · Mixed (5) · Multi-Regime (15) · Modern ETFs (9)" },
-      { label: "Views", keys: "Return / E-Process · Drawdown · 63d Sharpe · Allocation · Frontier · Metrics · Quant Lab" },
-      { label: "Cost Regimes", keys: "0 / 10 / 25 / 50 bps · 500 MC Trials · 200 Bootstrap Paths" },
+      { label: "Views", keys: "Return / E-Process · Drawdown · 63d Sharpe · Weights / Euler · Frontier · Metrics · Quant Lab" },
+      { label: "Diagnostics", keys: "0–50 bps · 500 MC Trials · 200 Bootstrap Paths · 252 CSCV Splits · Deep-Links" },
     ],
   },
   repositories: [
@@ -333,7 +333,7 @@ export const RESUME: ResumeData = {
       language: "Python",
       url: "https://github.com/jsontm/ml_portfolio_risk_manager",
       description:
-        "Zero-dependency Online Portfolio Selection, risk-parity & conformal risk engine (27 causal strategies: Multi-Scale Dynamic & Composite-Cost LB-FTRL, Spinu Online ERC, Volumetric-Barrier FTRL, LB-ONS, Maximally Coupled Tsallis-INF, DtACI VaR/CVaR) with Numeraire E-Processes, e-BH/BH FDR, DSR, and an interactive Quant Lab.",
+        "Zero-dependency Online Portfolio Selection, hierarchical risk-parity & conformal risk engine (28 causal strategies: Dynamic & Composite-Cost LB-FTRL, Ward Online Schur, Spinu ERC, Volumetric-Barrier FTRL, LB-ONS, Maximally Coupled Tsallis-INF, DtACI VaR/CVaR) with Numeraire E-Processes, e-BH/BH FDR, exact CSCV PBO, capacity sweeps, signed Euler risk budgets, and Quant Lab.",
     },
     {
       name: "meta_reinforcement_learning_aws_deep_racer",
