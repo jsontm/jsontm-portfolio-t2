@@ -313,18 +313,18 @@ export const RESUME: ResumeData = {
     repoUrl: "https://github.com/jsontm/ml_portfolio_risk_manager",
     liveUrl: "https://jsontm.github.io/ml_portfolio_risk_manager/",
     summary:
-      "Zero-dependency Online Portfolio Selection (OPS), regime-switching ML, hierarchical risk-parity, bandit, and conformal tail-risk engine comparing 31 strictly causal strategies across a 20-year (2007–2026) cross-asset ETF benchmark—including Multi-Horizon Vol-Scaled TSMOM, Directional BOCPD-Schur, Contextual Softmax Meta-Learning, Multi-Scale Dynamic & Composite-Cost LB-FTRL, Ward Online Schur, Spinu ERC, Volumetric-Barrier FTRL (2025), and DtACI Conformal VaR/CVaR—with Embargoed Walk-Forward CV, Numeraire E-Processes & e-BH, exact CSCV PBO, signed Euler risk budgets, and Quant Lab crisis scorecards.",
+      "Zero-dependency Online Portfolio Selection (OPS), cash-collateralized Long-Short CTA, regime-switching ML, hierarchical risk-parity, and conformal tail-risk engine comparing 31 strictly causal strategies across a 20-year (2007–2026) cross-asset ETF benchmark—including Block-RAM (NeurIPS 2025), Long-Short & Vol-Scaled TSMOM, Directional BOCPD-Schur, Contextual Softmax Meta-Learning, Dynamic & Composite-Cost LB-FTRL, Ward Online Schur, Spinu ERC, Volumetric-Barrier FTRL, and DtACI Conformal VaR/CVaR—with Embargoed Walk-Forward CV, live Newey-West HAC factor attribution, Numeraire E-Processes, e-CUSUM/e-SR changepoint detectors, CSCV PBO, and Quant Lab v4.",
     topics: [
-      "Online Portfolio Selection",
-      "TSMOM, BOCPD-Schur & Contextual Meta",
-      "DtACI Conformal VaR/CVaR",
-      "Walk-Forward CV, E-Processes & CSCV PBO",
-      "20Y ETFs & Quant Lab Shocks",
+      "Online Portfolio Selection & Block-RAM",
+      "Long-Short CTA, BOCPD-Schur & Meta-ML",
+      "Ward Schur, Spinu ERC & Conformal CVaR",
+      "Walk-Forward CV, HAC Factors & CSCV PBO",
+      "E-Processes, e-SR & Quant Lab v4",
     ],
     controls: [
       { label: "Universes", keys: "Modern ETFs (9, 2007–2026) · Multi-Regime (15) · Bull (5) · Mixed (5)" },
-      { label: "Views", keys: "Return / E-Process · Drawdown · 63d Sharpe · Weights / Euler · Frontier · Metrics · Quant Lab" },
-      { label: "Quant Lab", keys: "Blend · Stress Fan (200×) · Corr & PBO (252 Splits) · Shocks (GFC / COVID / 2022) · Deep-Links" },
+      { label: "Views", keys: "Return / E-Process · Drawdown · 63d Sharpe · L/S Weights & Euler · Frontier · Metrics · Quant Lab" },
+      { label: "Quant Lab v4", keys: "Blend · Stress Fan (200×) · Corr / PBO & Walk-Fwd CV · Shocks · Live HAC Factors · Deep-Links" },
     ],
   },
   repositories: [
@@ -333,7 +333,7 @@ export const RESUME: ResumeData = {
       language: "Python",
       url: "https://github.com/jsontm/ml_portfolio_risk_manager",
       description:
-        "Zero-dependency Online Portfolio Selection, regime-switching ML, hierarchical risk-parity & conformal risk engine (31 causal strategies across 2007–2026 ETFs & equities: TSMOM, BOCPD-Schur, Contextual Meta, Dynamic & Composite-Cost LB-FTRL, Ward Online Schur, Spinu ERC, Volumetric-Barrier FTRL, DtACI VaR/CVaR) with Embargoed Walk-Forward CV, Numeraire E-Processes, e-BH, CSCV PBO, signed Euler risk budgets, and Quant Lab Shocks.",
+        "Zero-dependency Online Portfolio Selection, cash-collateralized Long-Short CTA, regime-switching ML, hierarchical risk-parity & conformal risk engine (31 causal strategies across 2007–2026 ETFs & equities: Block-RAM, Long-Short & Vol-Scaled TSMOM, BOCPD-Schur, Contextual Meta, Dynamic & Composite-Cost LB-FTRL, Ward Online Schur, Spinu ERC, Volumetric-Barrier FTRL, DtACI VaR/CVaR) with Embargoed Walk-Forward CV, Newey-West HAC factor attribution, Numeraire E-Processes, e-CUSUM/e-SR detectors, CSCV PBO, signed Euler risk budgets, and Quant Lab v4.",
     },
     {
       name: "meta_reinforcement_learning_aws_deep_racer",
